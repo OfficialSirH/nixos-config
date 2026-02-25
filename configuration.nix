@@ -12,6 +12,8 @@
   wsl.defaultUser = "sirh";
   networking.hostName = "Micah-PC";
 
+  nix.settings.experimental-features = "nix-command flakes";
+
   users.users.sirh = {
     shell = pkgs.nushell;
   };
@@ -21,10 +23,12 @@
   environment.systemPackages = with pkgs; [
     git
     helix
+    unzip
     jetbrains.idea-oss
     racket
     ruby
     ruby-lsp
+    gcc
     mlkit
     millet
   ];
