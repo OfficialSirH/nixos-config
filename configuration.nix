@@ -13,6 +13,7 @@
   networking.hostName = "Micah-PC";
 
   nix.settings.experimental-features = "nix-command flakes";
+  nix.settings.download-buffer-size = 524288000;
 
   users.users.sirh = {
     shell = pkgs.nushell;
@@ -20,15 +21,24 @@
 
   programs.ssh.startAgent = true;
 
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+    enableBashIntegration = true;
+  };
+
   environment.systemPackages = with pkgs; [
+    direnv
     git
     helix
     unzip
+    rust-analyzer
     jetbrains.idea-oss
     racket
     ruby
     ruby-lsp
     gcc
+    smlnj
     mlkit
     millet
   ];
