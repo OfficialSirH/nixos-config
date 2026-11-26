@@ -27,13 +27,15 @@
     enableBashIntegration = true;
   };
 
+  nixpkgs.config.allowUnfree = true;
+
   environment.systemPackages = with pkgs; [
     direnv
     git
     helix
     unzip
     rust-analyzer
-    jetbrains.idea-oss
+    jetbrains.idea
     racket
     ruby
     ruby-lsp
@@ -41,6 +43,7 @@
     smlnj
     mlkit
     millet
+    claude-code
   ];
 
   # This value determines the NixOS release from which the default
